@@ -264,7 +264,11 @@ function Hero() {
       </div>
       <div className="hero-overlay" />
       <div className="hero-content page-container">
-        <h1 id="hero-title">Concreto é nosso desejo por um 🇧🇷 cada vez maior</h1>
+        <h1 id="hero-title">
+          Concreto é nosso desejo por um{' '}
+          <img className="hero-flag" src="/assets/bandeira-brasil.png" alt="Brasil" width="160" height="160" />{' '}
+          cada vez maior
+        </h1>
         <p>Descubra como nossos pré-moldados de concreto podem impulsionar seus projetos de construção.</p>
       </div>
       <img className="hero-divider" src="/assets/hero-divider.png" alt="" aria-hidden="true" />

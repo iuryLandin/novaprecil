@@ -238,6 +238,14 @@ main {
   text-transform: uppercase;
 }
 
+.hero-flag {
+  display: inline-block;
+  width: 1.2em;
+  height: 1.2em;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
 .hero-content p {
   width: 455px;
   max-width: 100%;
