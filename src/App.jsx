@@ -110,8 +110,8 @@ function Footer() {
             <a href="https://www.instagram.com/novaprecil/" target="_blank" rel="noreferrer">
               <Instagram /> @novaprecil
             </a>
-            <a href="https://www.facebook.com/novapreciloficial" target="_blank" rel="noreferrer">
-              <Facebook /> @novapreciloficial
+            <a href="https://www.facebook.com/novaprecil" target="_blank" rel="noreferrer">
+              <Facebook /> @novaprecil
             </a>
 
             <h2>Endereço:</h2>
@@ -485,7 +485,7 @@ function HomePage() {
           addressCountry: 'BR',
         },
         areaServed: ['Tocantins', 'Pará', 'Maranhão', 'Região Norte do Brasil'],
-        sameAs: ['https://www.instagram.com/novaprecil/', 'https://www.facebook.com/novapreciloficial'],
+        sameAs: ['https://www.instagram.com/novaprecil/', 'https://www.facebook.com/novaprecil'],
       },
       {
         '@type': 'FAQPage',
@@ -883,7 +883,7 @@ function ContactPage() {
               <a href="https://www.instagram.com/novaprecil/" target="_blank" rel="noreferrer">
                 <Instagram /> Instagram
               </a>
-              <a href="https://www.facebook.com/novapreciloficial" target="_blank" rel="noreferrer">
+              <a href="https://www.facebook.com/novaprecil" target="_blank" rel="noreferrer">
                 <Facebook /> Facebook
               </a>
             </div>
