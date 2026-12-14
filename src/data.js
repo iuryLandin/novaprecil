@@ -1,3 +1,5 @@
+import { productContent } from './product-content'
+
 export const whatsappUrl =
   'https://wa.me/556332177000?text=Ol%C3%A1%2C%20visualizei%20seu%20portif%C3%B3lio%20e%20gostaria%20de%20um%20or%C3%A7amento'
 
@@ -8,17 +10,39 @@ export const products = [
   { name: 'Meio Fio', slug: 'meio-fio', image: '/assets/meio-fio.webp' },
   { name: 'Elemento Vazado um furo', slug: 'elemeto-vazado-um-furo', image: '/assets/elemento-vazado.webp' },
   { name: 'Canaleta de Concreto em J', slug: 'canaleta-de-concreto-em-j', image: '/assets/canaleta-j.webp' },
-  { name: 'Canaleta de Concreto', slug: 'canaleta-de-concreto', image: '/assets/canaleta.webp' },
-  { name: 'Bloco de Concreto S/ Fundo', slug: 'bloco-de-concreto-s-fundo', image: '/assets/bloco-sem-fundo.webp' },
-  { name: 'Paver', slug: 'paver', image: '/assets/paver.webp' },
+  { name: 'Canaletas de Concreto', slug: 'canaleta-de-concreto', image: '/assets/canaleta.webp' },
+  { name: 'Bloco de Concreto sem Fundo (Estrutural)', slug: 'bloco-de-concreto-s-fundo', image: '/assets/bloco-sem-fundo.webp' },
+  { name: 'Bloquete Intertravado (Paver)', slug: 'paver', image: '/assets/paver.webp' },
   { name: 'Bloquete Sextavado', slug: 'bloquete-sextavado', image: '/assets/bloquete-sextavado.webp' },
   { name: 'Bloquete Unistein', slug: 'bloquete-unistein', image: '/assets/bloquete-unistein.webp' },
   { name: 'Bloquete Concregrama', slug: 'bloquete-congregrama', image: '/assets/bloquete-concregrama.webp' },
   { name: 'Laje Treliçada', slug: 'laje-trelicada', image: '/assets/laje-trelicada.webp' },
   { name: 'Laje Convencional', slug: 'laje-convencional', image: '/assets/laje-convencional.webp' },
   { name: 'Mourão Curvado ou Reto', slug: 'mourao-curvado-ou-reto', image: '/assets/mourao.webp' },
-  { name: 'Blocos de Concreto', slug: 'blocos-de-concreto', image: '/assets/blocos-concreto.webp' },
+  { name: 'Bloco de Concreto com Fundo (Vedação)', slug: 'blocos-de-concreto', image: '/assets/blocos-concreto.webp' },
+].map((product) => ({ ...product, ...productContent[product.slug] }))
+
+// Preserve the home page order; apply this sequence only to the catalog.
+const catalogSlugs = [
+  'laje-trelicada',
+  'painel-trelicado',
+  'cortina-trelicada',
+  'bloco-de-concreto-s-fundo',
+  'blocos-de-concreto',
+  'canaleta-de-concreto',
+  'paver',
+  'mourao-curvado-ou-reto',
+  'bloquete-sextavado',
+  'bloquete-unistein',
+  'bloquete-congregrama',
+  'canaleta-de-concreto-em-j',
+  'pingadeira-simples',
+  'meio-fio',
+  'elemeto-vazado-um-furo',
+  'laje-convencional',
 ]
+
+export const catalogProducts = catalogSlugs.map((slug) => products.find((product) => product.slug === slug))
 
 export const faqs = [
   {

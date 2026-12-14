@@ -1,0 +1,176 @@
+.simple-specs {
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px solid #e0e9e3;
+}
+
+.simple-specs h2 {
+  margin: 0 0 18px;
+  color: #002b1a;
+  font-size: 1.6rem;
+}
+
+.strength-options {
+  padding: 18px 22px;
+  border-left: 4px solid #9bca3f;
+  background: #f1f7ef;
+  font-size: .88rem;
+  line-height: 1.9;
+  color: #254433;
+}
+
+.spec-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #d9e6dd;
+  border-radius: 10px;
+}
+
+.spec-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: .8rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.spec-table caption {
+  text-align: left;
+  padding: 16px 18px;
+  background: #f5f8f6;
+  color: #004c2c;
+  font-weight: 700;
+}
+
+.spec-table thead th {
+  background: #004c2c;
+  color: #fff;
+  padding: 15px 18px;
+  font-weight: 600;
+  min-width: 140px;
+}
+
+.spec-table thead th:first-child {
+  min-width: 190px;
+}
+
+.spec-table td,.spec-table tbody th {
+  padding: 14px 18px;
+  border-bottom: 1px solid #e0e9e3;
+  vertical-align: top;
+}
+
+.spec-table tbody th {
+  font-weight: 600;
+  color: #002b1a;
+}
+
+.spec-table tbody tr:nth-child(even) {
+  background: #f5f8f6;
+}
+
+.spec-footnote {
+  color: #56655d;
+  font-size: .75rem;
+  line-height: 1.8;
+  margin: 14px 0;
+}
+
+.spec-table-wrap:focus-visible {
+  outline: 3px solid #9bca3f;
+  outline-offset: 3px;
+}
+
+@media (max-width:760px) {
+  .simple-specs {
+    margin-top: 28px;
+  }
+  .simple-specs h2 {
+    font-size: 1.4rem;
+  }
+  .spec-table {
+    font-size: .75rem;
+  }
+  .spec-table td,.spec-table th {
+    padding: 12px;
+  }
+  .strength-options {
+    font-size: .78rem;
+    padding: 14px;
+  }
+  .spec-table thead th {
+    min-width: 135px;
+  }
+  .spec-table thead th:first-child {
+    min-width: 170px;
+  }
+}
+
+.product-detail-image {
+  margin: 0;
+  min-width: 0;
+}
+
+.product-detail-image img {
+  width: 100%;
+  border-radius: 17px;
+  box-shadow: 0 8px 28px rgba(0, 41, 24, 0.18);
+}
+
+.product-detail-image figcaption {
+  margin-top: 14px;
+  color: #56655d;
+  font-size: 0.75rem;
+  line-height: 1.8;
+}
+
+.product-models-title, .mourao-details-title {
+  margin: 24px 0 14px;
+  color: var(--green-900);
+  font-size: 1.2rem;
+}
+
+.product-technical-content, .product-detail-grid > div {
+  min-width: 0;
+}
+
+.product-quote {
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px solid #e0e9e3;
+}
+
+.product-quote h2 {
+  margin: 0 0 18px;
+  color: var(--green-900);
+  font-size: 1.6rem;
+}
+
+.product-quote p {
+  margin: 0 0 26px;
+  color: #3d3d3d;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.product-quote .button {
+  max-width: 100%;
+  text-align: center;
+  white-space: normal;
+}
+
+.page-hero h1 {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .product-quote h2 {
+    font-size: 1.4rem;
+  }
+  .product-models-title, .mourao-details-title {
+    font-size: 1.1rem;
+  }
+  .product-quote .button {
+    padding-inline: 18px;
+    font-size: 0.8rem;
+  }
+}

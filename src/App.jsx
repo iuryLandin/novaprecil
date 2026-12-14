@@ -15,7 +15,7 @@ import {
   ShieldCheck,
   X,
 } from 'lucide-react'
-import { faqs, products, whatsappUrl, workImages, workVideos } from './data'
+import { catalogProducts, faqs, products, whatsappUrl, workImages, workVideos } from './data'
 
 const siteUrl = 'https://novaprecil.com.br'
 
@@ -75,7 +75,7 @@ function Header() {
         <nav className={open ? 'main-nav is-open' : 'main-nav'} aria-label="Navegação principal">
           <Link to="/">Inicio</Link>
           <Link to={homeAnchor('#sobre')}>Sobre Nós</Link>
-          <Link to={homeAnchor('#produtos')}>Produtos</Link>
+          <Link to="/produtos/">Produtos</Link>
           <Link to="/obras/">Obras</Link>
           <a className="button button-header" href={whatsappUrl} target="_blank" rel="noreferrer">
             Realize seu orçamento
@@ -231,7 +231,7 @@ function Layout({ children }) {
   )
 }
 
-function ProductCard({ product, linkTitle = false }) {
+function ProductCard({ product, linkTitle = true }) {
   return (
     <article className="product-card">
       {linkTitle ? (
@@ -536,7 +536,7 @@ function PageHero({ title, eyebrow, compact = false }) {
 function ProductsArchive({ page = 1 }) {
   const pageSize = 12
   const start = (page - 1) * pageSize
-  const currentProducts = products.slice(start, start + pageSize)
+  const currentProducts = catalogProducts.slice(start, start + pageSize)
 
   return (
     <Layout>
@@ -544,7 +544,21 @@ function ProductsArchive({ page = 1 }) {
         title={page > 1 ? `Produtos – Página ${page}` : 'Produtos'}
         description="Conheça o portifólio de pré-moldados de concreto da Nova Precil."
         path={page > 1 ? `/produtos/page/${page}/` : '/produtos/'}
-      />
+      >
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            name: 'Produtos Nova Precil',
+            itemListElement: currentProducts.map((product, index) => ({
+              '@type': 'ListItem',
+              position: start + index + 1,
+              name: product.name,
+              url: `${siteUrl}/produtos/${product.slug}/`,
+            })),
+          })}
+        </script>
+      </Seo>
       <PageHero title="Nossos Produtos" eyebrow="Portfólio Nova Precil" />
       <section className="archive-section archive-products">
         <div className="page-container">
@@ -590,7 +604,7 @@ function ProductsArchive({ page = 1 }) {
                 <ChevronLeft /> Anterior
               </Link>
             )}
-            {start + pageSize < products.length && (
+            {start + pageSize < catalogProducts.length && (
               <Link to="/produtos/page/2/">
                 Próximo <ChevronRight />
               </Link>
@@ -602,21 +616,41 @@ function ProductsArchive({ page = 1 }) {
   )
 }
 
+function SpecificationTable({ table }) {
+  return (
+    <div className="spec-table-wrap" tabIndex="0" role="region" aria-label={`${table.caption}; deslize para ver todas as colunas`}>
+      <table className="spec-table">
+        <caption>{table.caption}</caption>
+        <thead>
+          <tr>{table.headers.map((header) => <th scope="col" key={header}>{header}</th>)}</tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row, index) => (
+            <tr key={index}>
+              <th scope="row">{row[0]}</th>
+              {row.slice(1).map((cell, cellIndex) => <td key={cellIndex}>{cell}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 function ProductDetail() {
   const { slug } = useParams()
   const product = products.find((item) => item.slug === slug)
 
   if (!product) return <NotFound />
 
-  const description = `${product.name} em concreto fabricado pela Nova Precil. Solicite seu orçamento pelo WhatsApp.`
+  const { description, specifications } = product
 
   return (
     <Layout>
       <Seo
-        title={product.name}
+        title={product.title}
         description={description}
         path={`/produtos/${product.slug}/`}
-        type="product"
         image={product.image}
       >
         <script type="application/ld+json">
@@ -630,20 +664,45 @@ function ProductDetail() {
           })}
         </script>
       </Seo>
-      <PageHero title={product.name} eyebrow="Portifólio de Produtos" />
+      <PageHero title={product.title} eyebrow="Portifólio de Produtos" />
       <section className="product-detail">
         <div className="page-container product-detail-grid">
-          <img src={product.image} alt={product.name} width="1024" height="796" />
+          <figure className="product-detail-image">
+            <img src={product.image} alt={product.imageAlt} width="1024" height="796" />
+            <figcaption>{product.imageCaption}</figcaption>
+          </figure>
           <div>
             <h2>{product.name}</h2>
-            <p>
-              Produto pré-moldado em concreto fabricado com o padrão de qualidade Nova Precil. Consulte nossa equipe
-              para configurações, disponibilidade e prazo de entrega.
-            </p>
-            <a className="button" href={whatsappUrl} target="_blank" rel="noreferrer">
+            <p>{description}</p>
+            <h3 className="product-models-title">Modelos</h3>
+            <p>{product.models}</p>
+            <a className="button" href={product.quoteUrl} target="_blank" rel="noopener noreferrer">
               Realize seu orçamento
             </a>
           </div>
+        </div>
+        <div className="page-container product-technical-content">
+          {specifications && (
+            <section className="simple-specs" id="ficha-tecnica" aria-labelledby="specifications-title">
+              <h2 id="specifications-title">Ficha técnica</h2>
+              {specifications.intro && <p className="strength-options">{specifications.intro}</p>}
+              <SpecificationTable table={specifications.tables[0]} />
+              <p className="spec-footnote">{specifications.footnote}</p>
+              {specifications.tables.slice(1).map((table) => (
+                <div key={table.caption}>
+                  <h3 className="mourao-details-title">{specifications.detailsTitle}</h3>
+                  <SpecificationTable table={table} />
+                </div>
+              ))}
+            </section>
+          )}
+          <section className="product-quote" aria-labelledby="product-quote-title">
+            <h2 id="product-quote-title">Solicite seu orçamento</h2>
+            <p>{product.quote}</p>
+            <a className="button" href={product.quoteUrl} target="_blank" rel="noopener noreferrer">
+              Solicitar orçamento no WhatsApp — (63) 3217-7000
+            </a>
+          </section>
         </div>
       </section>
     </Layout>
